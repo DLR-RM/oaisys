@@ -1,0 +1,13 @@
+# HDF5 post-processing config for the demo (post_processing/apply_post_processing.py)
+SENSORS: ["sensor_1"]
+DATA_DEF:
+  - common:
+      rgb: {glob: "*rgb_00.png"}
+    sensor_1:
+      sem_label: {post_process: denoise_label, num_classes: 51, glob: "*semantic_label_00.png"}
+      sem_label_l2: {post_process: denoise_label, num_classes: 51, glob: "*semantic_label_01.png"}
+      inst_label: {post_process: denoise_label, num_classes: 51, glob: "*instance_label_00.png"}
+      pinhole_depth: {post_process: trim_channels, glob: "*pinhole_depth_00.exr"}
+FILTER:
+  - filter_by_area: {min_area: 10}
+    filter_by_depth: {depth_key: pinhole_depth, max_depth: 35, thres_type: avg}
